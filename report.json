@@ -1,0 +1,121 @@
+{
+  "bugs": [
+    {
+      "category": "Unwrap Panic",
+      "code": "    let value = x.unwrap();  // WARNING: Could panic",
+      "column": 17,
+      "file": "examples\\sample.rs",
+      "id": "BUG-d61a423ce42542e0",
+      "line": 6,
+      "message": "Potentially panicking unwrap() call",
+      "severity": "WARNING",
+      "suggestions": [
+        "Consider using `match` or `if let` instead",
+        "Use `.ok()` and propagate error with `?`",
+        "Use `.unwrap_or()` or `.unwrap_or_else()`"
+      ]
+    },
+    {
+      "category": "Expect Panic",
+      "code": "    let num = y.expect(\"Failed to get number\");  // WARNING: Could panic",
+      "column": 15,
+      "file": "examples\\sample.rs",
+      "id": "BUG-3bd2a32f0b234b36",
+      "line": 12,
+      "message": "Potentially panicking expect() call",
+      "severity": "WARNING",
+      "suggestions": [
+        "Consider proper error handling",
+        "Use error propagation with `?`",
+        "Verify the condition before expect()"
+      ]
+    },
+    {
+      "category": "Panic Macro",
+      "code": "    panic!(\"This will crash!\");  // CRITICAL: Direct panic",
+      "column": 4,
+      "file": "examples\\sample.rs",
+      "id": "BUG-401c5620fed9a3dd",
+      "line": 17,
+      "message": "Direct panic! macro call - will crash on execution",
+      "severity": "ERROR",
+      "suggestions": [
+        "Use `Result` types for error cases",
+        "Consider `unreachable!()` only for truly unreachable code",
+        "Use assertions only for invariants"
+      ]
+    },
+    {
+      "category": "Assertion Failure",
+      "code": "pub fn example_assert() {",
+      "column": 15,
+      "file": "examples\\sample.rs",
+      "id": "BUG-5a54f77814b9be24",
+      "line": 20,
+      "message": "Assertion found - verify condition is correct",
+      "severity": "INFO",
+      "suggestions": [
+        "Ensure the assertion condition is always true for valid input",
+        "Consider if this should be a check instead of an assertion"
+      ]
+    },
+    {
+      "category": "Assertion Failure",
+      "code": "    assert!(x > 0);  // INFO: Assertion",
+      "column": 4,
+      "file": "examples\\sample.rs",
+      "id": "BUG-5d07f53f72d33eb4",
+      "line": 22,
+      "message": "Assertion found - verify condition is correct",
+      "severity": "INFO",
+      "suggestions": [
+        "Ensure the assertion condition is always true for valid input",
+        "Consider if this should be a check instead of an assertion"
+      ]
+    },
+    {
+      "category": "Unsafe Block",
+      "code": "    unsafe {  // CRITICAL: Unsafe block",
+      "column": 4,
+      "file": "examples\\sample.rs",
+      "id": "BUG-8c9ffa26b8c86e29",
+      "line": 27,
+      "message": "Unsafe block detected - requires careful analysis",
+      "severity": "CRITICAL",
+      "suggestions": [
+        "Verify all safety invariants are maintained",
+        "Document why the unsafe block is necessary",
+        "Consider safe alternatives"
+      ]
+    },
+    {
+      "category": "Arithmetic Overflow",
+      "code": "    let b = a + 1 as u8;  // WARNING: Potential overflow",
+      "column": 0,
+      "file": "examples\\sample.rs",
+      "id": "BUG-c60df3baa2bb4b5",
+      "line": 43,
+      "message": "Unchecked arithmetic cast could overflow",
+      "severity": "WARNING",
+      "suggestions": [
+        "Use `checked_*` methods for safe arithmetic",
+        "Use `wrapping_*` if wrapping is intended",
+        "Use `saturating_*` to clamp at boundaries"
+      ]
+    }
+  ],
+  "metadata": {
+    "timestamp": "2026-05-07T11:27:23.097192+05:30",
+    "tool": "RustGuard",
+    "version": "0.1.0"
+  },
+  "summary": {
+    "analysis_time_ms": 0,
+    "critical": 1,
+    "errors": 1,
+    "files_scanned": 1,
+    "lines_analyzed": 55,
+    "total_bugs": 7,
+    "warnings": 3
+  }
+}
